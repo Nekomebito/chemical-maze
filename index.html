@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>化学反応迷路 | 芳香族編</title>
+<style>
+:root{font-family:"Yu Gothic",Meiryo,system-ui,sans-serif;color:#203731;background:#edf1ed;line-height:1.55;--ink:#203731;--muted:#60746c;--line:#cbd9cf;--green:#216b53;--paper:#fffef9;--accent:#dcecdf}*{box-sizing:border-box}body{margin:0}main{max-width:1150px;margin:auto;padding:18px 22px 40px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}h1{font-size:clamp(24px,3vw,32px);margin:0;letter-spacing:.07em}h2{font-size:18px;margin:0 0 8px}p{margin:7px 0}.eyebrow{font-size:11px;letter-spacing:.17em;color:var(--muted);font-weight:bold}.muted,small{color:var(--muted);font-size:13px}.panel{border:1px solid var(--line);border-radius:13px;background:var(--paper);padding:15px;min-width:0}.top{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-bottom:12px}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:8px}.field{flex:1;min-width:140px}label{display:block;font-size:12px;color:var(--muted);font-weight:bold;margin-bottom:3px}select,button{font:inherit;color:var(--ink);border:1px solid #b8c9be;border-radius:7px;background:white;padding:8px 10px;cursor:pointer}select{width:100%}button:hover:not(:disabled){background:#e6f0e7;border-color:var(--green)}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #edb66b;outline-offset:2px}button:disabled{opacity:.45;cursor:default}.primary{background:var(--green);color:white;border-color:var(--green);font-weight:bold}.primary:hover:not(:disabled){background:#16543e}.work{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px}.mission{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}.goal{border:1px solid #a7c2ad;background:#eaf3e7;border-radius:9px;padding:7px}.mol-name{font-weight:700;line-height:1.4;overflow-wrap:anywhere}.mol-formula{font-family:Georgia,"Times New Roman",serif;font-size:20px}.molecule{width:100%;height:98px;display:block}.molecule.large{height:170px}.now{background:linear-gradient(0deg,#f0f5ed,#fffef9);text-align:center;border:1px solid var(--line);border-radius:9px;padding:6px 12px}.now .mol-name{font-size:21px}.now .mol-formula{font-size:25px}.tag{font-size:11px;color:var(--green);border:1px solid #bdd8c0;background:#edf5e9;border-radius:20px;padding:2px 8px;display:inline-block}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}.choice{min-height:56px;text-align:left;font-size:14px;padding:9px 10px}.choice span{display:block;font-size:11px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.notice{border-radius:7px;padding:10px 12px;background:#eaf4e9;color:#234c35;font-size:14px;margin-top:9px}.notice.warn{background:#fff1dc;color:#6a4824}.notice:empty{display:none}.history{display:flex;flex-direction:column;gap:0;max-height:410px;overflow:auto;padding:3px 2px 3px 0}.step{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fff;padding:7px 9px;border-radius:8px}.step.active{background:#e4f0e5;border:2px solid #216b53}.step span:last-child{min-width:0}.step .molecule{width:98px;height:64px;flex:none}.op{padding:4px 8px 4px 36px;color:var(--muted);font-size:12px;position:relative}.op::before{content:"↓";position:absolute;left:17px;color:#47785c;font-size:18px;top:0}.details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}.eq{font-family:Georgia,"Times New Roman",serif;font-size:17px;overflow-wrap:anywhere;background:#f1f3ee;padding:9px;border-radius:7px}.details a{color:#1b6c54;font-size:12px}.map-panel{margin-top:12px}.map-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#f9fbf6}.map{display:block;width:100%;min-width:740px}.map text{font-family:inherit}.map-help{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.stats{font-size:13px;color:var(--muted)}details{margin-top:12px;border:1px solid var(--line);padding:11px;border-radius:9px;background:var(--paper)}summary{cursor:pointer;font-weight:bold}.list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.list-grid>div{padding:8px;border:1px solid var(--line);border-radius:7px;text-align:center}.list-grid .molecule{height:72px}.link-row{display:flex;gap:8px;flex-wrap:wrap}.map text{pointer-events:none}footer{font-size:12px;color:var(--muted);margin-top:14px}.kbd{font-size:11px;color:#6c7e71}.success{font-weight:bold;color:#216b53}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:760px){main{padding:12px}.top,.work{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.molecule.large{height:145px}.history{max-height:340px}.goal .molecule,.mission .molecule{height:78px}.field{min-width:120px}.step .molecule{width:80px}.map-panel{padding:10px}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">ORGANIC CHEMISTRY / 01</div><h1>化学反応迷路 <small>芳香族編</small></h1></div><div class="tag" id="dbCount">文献確認済みの反応で探索</div></header>
+<section class="top">
+<div class="panel"><h2>合成ミッション</h2><div class="controls"><div class="field"><label for="start">出発物質</label><select id="start"></select></div><div class="field"><label for="goal">目的物質</label><select id="goal"></select></div><button class="primary" id="begin">開始</button><button id="random">ランダム</button></div><p class="muted">到達可能な目的物質のみ選択できます。時間制限はありません。</p></div>
+<div class="panel mission"><div><div class="eyebrow">START</div><div id="startCard"></div></div><span aria-hidden="true" style="font-size:23px;color:#6b8872">→</span><div class="goal"><div class="eyebrow">GOAL</div><div id="goalCard"></div></div></div>
+</section>
+<section class="work">
+<div class="panel"><div class="map-help"><h2>現在の化合物</h2><span id="moves" class="tag"></span></div><div id="now" class="now" aria-live="polite"></div><div id="status" class="notice" aria-live="polite"></div><h2 style="margin-top:13px">次の操作を選ぶ</h2><div class="muted">すべて登録された反応です。目的に合うかどうかは、自分で判断します。</div><div id="choices" class="choices"></div><div class="actions"><button id="undo">← 一手戻る</button><button id="retry">最初に戻る</button><button id="hint">ヒント</button><button id="continue" hidden>さらに探索する</button></div><div id="hintBox" class="notice" hidden></div></div>
+<div class="panel"><div class="map-help"><h2>たどった経路</h2><span class="muted">物質を選ぶとその地点まで戻れます</span></div><div id="history" class="history"></div><div id="reactionDetails" class="details"></div></div>
+</section>
+<section class="panel map-panel"><div class="map-help"><h2>探索地図</h2><div class="stats" id="stats"></div></div><p class="muted">発見した物質と反応だけを表示します。ゴールは最初から表示。前のミッションの発見も残ります。</p><div class="map-wrap" id="map"></div><div class="actions"><button id="allMap">全体図を見る</button><button id="copyRoute">経路をコピー</button><button id="resetHistory" style="color:#795048;border-color:#ceb9af">探索履歴をリセット</button><span id="copyMsg" class="muted" role="status"></span></div></section>
+<details><summary>発見した化合物の図鑑</summary><div id="catalog" class="list-grid"></div></details>
+<details><summary>教材の範囲・出典・反応データについて</summary><div id="rules"></div></details>
+<footer>高校化学の学習用シミュレーションです。実際の実験を指示するものではありません。収率・副反応は省略しています。ゲーム上の「戻る」は反応の逆操作を意味しません。</footer>
+</main><script type="application/json" id="ledger">{
+  "version": "1.0",
+  "review_date": "2026-12-07",
+  "scope": "高校化学の芳香族反応。実験手順ではなく学習用の概念経路。",
+  "rules": [
+    "登録された有向辺だけを移動できる。逆向きは別登録。",
+    "直接照合＝明示された反応・代表生成物を資料で確認。原理照合＝一般則を個別物質にも適用した候補。原理照合と別途芳香族原料は初期版で無効。",
+    "前の反応液へ直接試薬を加える連続実験を意味しない。必要に応じて分離・精製・状態調整された対象物質から次の反応を行う。ジアゾニウム塩は水溶液中で扱う。",
+    "副反応・収率・混合物の詳細は省略。総括は複数の操作をまとめた辺で、UI上で区別する。",
+    "アゾカップリングは相手物質が必要。別途供給または二系統探索を実装してから解禁。",
+    "行き止まりは未収録という意味。化学的に反応不能という意味ではない。",
+    "呈色試験は独立した物性・識別情報として扱い、単一生成物への移動としては登録しない。"
+  ],
+  "compounds": [
+    {
+      "id": "benzene",
+      "name": "ベンゼン",
+      "formula": "C6H6",
+      "substituents": {},
+      "family": "炭化水素",
+      "state_note": "通常"
+    },
+    {
+      "id": "nitro",
+      "name": "ニトロベンゼン",
+      "formula": "C6H5NO2",
+      "substituents": {
+        "1": "NO2"
+      },
+      "family": "窒素",
+      "state_note": "通常"
+    },
+    {
+      "id": "anilinium",
+      "name": "アニリン塩酸塩（塩化アニリニウム）",
+      "formula": "C6H5NH3Cl",
+      "substituents": {
+        "1": "NH3+"
+      },
+      "family": "窒素",
+      "state_note": "Cl−は対イオン"
+    },
+    {
+      "id": "aniline",
+      "name": "アニリン",
+      "formula": "C6H5NH2",
+      "substituents": {
+        "1": "NH2"
+      },
+      "family": "窒素",
+      "state_note": "通常"
+    },
+    {
+      "id": "acetanilide",
+      "name": "アセトアニリド",
+      "formula": "C6H5NHCOCH3",
+      "substituents": {
+        "1": "NHCOCH3"
+      },
+      "family": "窒素",
+      "state_note": "通常"
+    },
+    {
+      "id": "diazo",
+      "name": "塩化ベンゼンジアゾニウム",
+      "formula": "C6H5N2Cl",
+      "substituents": {
+        "1": "N2+"
+      },
+      "family": "窒素",
+      "state_note": "低温酸性水溶液中の中間体。単離・乾燥を扱わない。Cl−は対イオン。"
+    },
+    {
+      "id": "phenol",
+      "name": "フェノール",
+      "formula": "C6H5OH",
+      "substituents": {
+        "1": "OH"
+      },
+      "family": "フェノール",
+      "state_note": "通常"
+    },
+    {
+      "id": "phenoxide",
+      "name": "ナトリウムフェノキシド",
+      "formula": "C6H5ONa",
+      "substituents": {
+        "1": "O−"
+      },
+      "family": "フェノール",
+      "state_note": "Na+は対イオン。水溶液と無水状態を操作条件で区別。"
+    },
+    {
+      "id": "sulfonic",
+      "name": "ベンゼンスルホン酸",
+      "formula": "C6H5SO3H",
+      "substituents": {
+        "1": "SO3H"
+      },
+      "family": "スルホン酸",
+      "state_note": "通常"
+    },
+    {
+      "id": "sulfonate",
+      "name": "ベンゼンスルホン酸ナトリウム",
+      "formula": "C6H5SO3Na",
+      "substituents": {
+        "1": "SO3−"
+      },
+      "family": "スルホン酸",
+      "state_note": "Na+は対イオン"
+    },
+    {
+      "id": "chlorobenzene",
+      "name": "クロロベンゼン",
+      "formula": "C6H5Cl",
+      "substituents": {
+        "1": "Cl"
+      },
+      "family": "ハロゲン",
+      "state_note": "通常"
+    },
+    {
+      "id": "bromobenzene",
+      "name": "ブロモベンゼン",
+      "formula": "C6H5Br",
+      "substituents": {
+        "1": "Br"
+      },
+      "family": "ハロゲン",
+      "state_note": "通常"
+    },
+    {
+      "id": "cumene",
+      "name": "クメン",
+      "formula": "C6H5CH(CH3)2",
+      "substituents": {
+        "1": "CH(CH3)2"
+      },
+      "family": "炭化水素",
+      "state_note": "通常"
+    },
+    {
+      "id": "toluene",
+      "name": "トルエン",
+      "formula": "C6H5CH3",
+      "substituents": {
+        "1": "CH3"
+      },
+      "family": "炭化水素",
+      "state_note": "通常"
+    },
+    {
+      "id": "benzoic",
+      "name": "安息香酸",
+      "formula": "C6H5COOH",
+      "substituents": {
+        "1": "COOH"
+      },
+      "family": "カルボン酸",
+      "state_note": "通常"
+    },
+    {
+      "id": "benzoate",
+      "name": "安息香酸ナトリウム",
+      "formula": "C6H5COONa",
+      "substituents": {
+        "1": "COO−"
+      },
+      "family": "カルボン酸",
+      "state_note": "Na+は対イオン"
+    },
+    {
+      "id": "salicylate",
+      "name": "サリチル酸ナトリウム",
+      "formula": "o-HOC6H4COONa",
+      "substituents": {
+        "1": "COO−",
+        "2": "OH"
+      },
+      "family": "サリチル酸",
+      "state_note": "カルボキシ基のみ塩。Na+は対イオン。"
+    },
+    {
+      "id": "salicylic",
+      "name": "サリチル酸",
+      "formula": "o-HOC6H4COOH",
+      "substituents": {
+        "1": "COOH",
+        "2": "OH"
+      },
+      "family": "サリチル酸",
+      "state_note": "通常"
+    },
+    {
+      "id": "aspirin",
+      "name": "アセチルサリチル酸",
+      "formula": "o-CH3COOC6H4COOH",
+      "substituents": {
+        "1": "COOH",
+        "2": "OCOCH3"
+      },
+      "family": "サリチル酸",
+      "state_note": "通常"
+    },
+    {
+      "id": "methylsal",
+      "name": "サリチル酸メチル",
+      "formula": "o-HOC6H4COOCH3",
+      "substituents": {
+        "1": "COOCH3",
+        "2": "OH"
+      },
+      "family": "サリチル酸",
+      "state_note": "通常"
+    },
+    {
+      "id": "phenylacetate",
+      "name": "酢酸フェニル",
+      "formula": "C6H5OCOCH3",
+      "substituents": {
+        "1": "OCOCH3"
+      },
+      "family": "フェノール",
+      "state_note": "通常"
+    },
+    {
+      "id": "tribromophenol",
+      "name": "2,4,6-トリブロモフェノール",
+      "formula": "C6H2Br3OH",
+      "substituents": {
+        "1": "OH",
+        "2": "Br",
+        "4": "Br",
+        "6": "Br"
+      },
+      "family": "フェノール",
+      "state_note": "通常"
+    },
+    {
+      "id": "azo",
+      "name": "p-ヒドロキシアゾベンゼン",
+      "formula": "p-HOC6H4N=NC6H5",
+      "substituents": {
+        "1": "OH",
+        "4": "N=NC6H5"
+      },
+      "family": "窒素",
+      "state_note": "2個のベンゼン環を持つ。"
+    },
+    {
+      "id": "cyclohexane",
+      "name": "シクロヘキサン",
+      "formula": "C6H12",
+      "substituents": {},
+      "family": "範囲外への出口",
+      "state_note": "非芳香族。ベンゼン環ではなく単結合の六員環。"
+    }
+  ],
+  "reactions": [
+    {
+      "id": "R01",
+      "source": "benzene",
+      "target": "nitro",
+      "reaction": "ニトロ化",
+      "operation": "濃硝酸＋濃硫酸（混酸）",
+      "equation": "C6H6 + HNO3 → C6H5NO2 + H2O",
+      "source_ids": [
+        "JCE20",
+        "GIFU"
+      ],
+      "source_location": "3.2／[2]",
+      "note": "モノニトロ化を対象とする。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R02",
+      "source": "nitro",
+      "target": "anilinium",
+      "reaction": "還元",
+      "operation": "Sn・塩酸（酸性）",
+      "equation": "C6H5NO2 + 7H+ + 6e− → C6H5NH3+ + 2H2O",
+      "source_ids": [
+        "JCE20",
+        "GIFU"
+      ],
+      "source_location": "3.8／[2]",
+      "note": "還元半反応式。Cl−は対イオン。酸性で遊離アニリンとしない。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R03",
+      "source": "anilinium",
+      "target": "aniline",
+      "reaction": "弱塩基の遊離",
+      "operation": "NaOH水溶液",
+      "equation": "C6H5NH3Cl + NaOH → C6H5NH2 + NaCl + H2O",
+      "source_ids": [
+        "JCE20",
+        "GIFU"
+      ],
+      "source_location": "3.8／[2]",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R04",
+      "source": "aniline",
+      "target": "anilinium",
+      "reaction": "塩の生成",
+      "operation": "塩酸",
+      "equation": "C6H5NH2 + HCl → C6H5NH3Cl",
+      "source_ids": [
+        "JCE20",
+        "GIFU"
+      ],
+      "source_location": "4①／[3]",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R05",
+      "source": "aniline",
+      "target": "acetanilide",
+      "reaction": "アミド化（N-アセチル化）",
+      "operation": "無水酢酸",
+      "equation": "C6H5NH2 + (CH3CO)2O → C6H5NHCOCH3 + CH3COOH",
+      "source_ids": [
+        "JCE20",
+        "PSJ"
+      ],
+      "source_location": "3.9／用語解説",
+      "note": "酢酸を混ぜるだけの操作とは区別。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R06",
+      "source": "acetanilide",
+      "target": "anilinium",
+      "reaction": "アミドの加水分解",
+      "operation": "塩酸酸性の水溶液・加熱",
+      "equation": "C6H5NHCOCH3 + H2O + HCl → C6H5NH3Cl + CH3COOH",
+      "source_ids": [
+        "EJU",
+        "AMIDE"
+      ],
+      "source_location": "問19／21.7",
+      "note": "酸性なのでアニリン塩酸塩になる。",
+      "level": "応用",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R07",
+      "source": "aniline",
+      "target": "diazo",
+      "reaction": "ジアゾ化",
+      "operation": "NaNO2・塩酸・低温",
+      "equation": "C6H5NH2 + NaNO2 + 2HCl → C6H5N2Cl + NaCl + 2H2O",
+      "source_ids": [
+        "JCE20",
+        "GIFU"
+      ],
+      "source_location": "3.11／[2]",
+      "note": "この反応は塩の形成を含む総括操作。生成物は水溶液中。",
+      "level": "基本",
+      "mode": "総括",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R08",
+      "source": "anilinium",
+      "target": "diazo",
+      "reaction": "ジアゾ化",
+      "operation": "NaNO2・塩酸・低温",
+      "equation": "C6H5NH3Cl + NaNO2 + HCl → C6H5N2Cl + NaCl + 2H2O",
+      "source_ids": [
+        "JCE20"
+      ],
+      "source_location": "4②",
+      "note": "低温酸性水溶液中。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R09",
+      "source": "diazo",
+      "target": "phenol",
+      "reaction": "ジアゾニウム塩の加水分解",
+      "operation": "水溶液を加熱",
+      "equation": "C6H5N2Cl + H2O → C6H5OH + N2 + HCl",
+      "source_ids": [
+        "JCE20"
+      ],
+      "source_location": "3.11／4③",
+      "note": "窒素が発生。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R10",
+      "source": "benzene",
+      "target": "sulfonic",
+      "reaction": "スルホン化",
+      "operation": "濃硫酸・加熱",
+      "equation": "C6H6 + H2SO4 → C6H5SO3H + H2O",
+      "source_ids": [
+        "GIFU",
+        "CHEM"
+      ],
+      "source_location": "[2]／ベンゼン誘導体",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R11",
+      "source": "sulfonic",
+      "target": "sulfonate",
+      "reaction": "中和",
+      "operation": "NaOH水溶液",
+      "equation": "C6H5SO3H + NaOH → C6H5SO3Na + H2O",
+      "source_ids": [
+        "GIFU"
+      ],
+      "source_location": "[2]",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R12",
+      "source": "sulfonate",
+      "target": "phenoxide",
+      "reaction": "アルカリ融解",
+      "operation": "融解NaOH・高温",
+      "equation": "C6H5SO3Na + 2NaOH → C6H5ONa + Na2SO3 + H2O",
+      "source_ids": [
+        "GIFU",
+        "JCE20"
+      ],
+      "source_location": "[2]／3.4",
+      "note": "通常のNaOH水溶液での中和とは別。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R13",
+      "source": "phenoxide",
+      "target": "phenol",
+      "reaction": "弱酸の遊離",
+      "operation": "塩酸",
+      "equation": "C6H5ONa + HCl → C6H5OH + NaCl",
+      "source_ids": [
+        "GIFU",
+        "JCE20"
+      ],
+      "source_location": "[2]／3.4",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R14",
+      "source": "phenol",
+      "target": "phenoxide",
+      "reaction": "中和",
+      "operation": "NaOH水溶液",
+      "equation": "C6H5OH + NaOH → C6H5ONa + H2O",
+      "source_ids": [
+        "GIFU",
+        "EXTRACT"
+      ],
+      "source_location": "[3]／第二抽出",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R15",
+      "source": "phenoxide",
+      "target": "phenol",
+      "reaction": "弱酸の遊離",
+      "operation": "水溶液にCO2を通じる",
+      "equation": "C6H5ONa + CO2 + H2O → C6H5OH + NaHCO3",
+      "source_ids": [
+        "GIFU",
+        "BEN"
+      ],
+      "source_location": "[3]／フェノールの製法",
+      "note": "水溶液・CO2（過剰）を想定。高温高圧のカルボキシ化とは別。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R16",
+      "source": "benzene",
+      "target": "chlorobenzene",
+      "reaction": "塩素化",
+      "operation": "Cl2・FeCl3触媒",
+      "equation": "C6H6 + Cl2 → C6H5Cl + HCl",
+      "source_ids": [
+        "CHEM",
+        "BEN"
+      ],
+      "source_location": "ベンゼン誘導体／製法(3)",
+      "note": "芳香族置換反応。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R17",
+      "source": "chlorobenzene",
+      "target": "phenoxide",
+      "reaction": "加水分解（置換）",
+      "operation": "NaOH水溶液・高温高圧",
+      "equation": "C6H5Cl + 2NaOH → C6H5ONa + NaCl + H2O",
+      "source_ids": [
+        "BEN"
+      ],
+      "source_location": "製法(3)",
+      "note": "通常のNaOH水溶液では同じ扱いにしない。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R18",
+      "source": "benzene",
+      "target": "bromobenzene",
+      "reaction": "臭素化",
+      "operation": "Br2・鉄触媒",
+      "equation": "C6H6 + Br2 → C6H5Br + HBr",
+      "source_ids": [
+        "JCE20"
+      ],
+      "source_location": "3.1",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R19",
+      "source": "benzene",
+      "target": "cumene",
+      "reaction": "アルキル化",
+      "operation": "プロペン・酸触媒",
+      "equation": "C6H6 + CH2=CHCH3 → C6H5CH(CH3)2",
+      "source_ids": [
+        "BEN"
+      ],
+      "source_location": "製法(1)",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R20",
+      "source": "cumene",
+      "target": "phenol",
+      "reaction": "クメン法",
+      "operation": "酸化（O2）後、希硫酸で分解",
+      "equation": "C6H5CH(CH3)2 + O2 → C6H5OH + CH3COCH3",
+      "source_ids": [
+        "BEN"
+      ],
+      "source_location": "製法(1)",
+      "note": "クメンヒドロペルオキシドを経る2段階の総括。中間体の単離や操作手順は扱わない。",
+      "level": "基本",
+      "mode": "総括",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R21",
+      "source": "benzene",
+      "target": "toluene",
+      "reaction": "アルキル化",
+      "operation": "CH3Cl・AlCl3触媒",
+      "equation": "C6H6 + CH3Cl → C6H5CH3 + HCl",
+      "source_ids": [
+        "OS16"
+      ],
+      "source_location": "Friedel–Crafts alkylation",
+      "note": "モノアルキル化を対象とする。多置換副反応を省略。",
+      "level": "応用",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R22",
+      "source": "toluene",
+      "target": "benzoic",
+      "reaction": "側鎖の酸化",
+      "operation": "KMnO4で酸化後、酸性化",
+      "equation": "C6H5CH3 + 3[O] → C6H5COOH + H2O",
+      "source_ids": [
+        "JCE20",
+        "OX"
+      ],
+      "source_location": "3.5／16.8",
+      "note": "[O]は酸化当量の略記。無機生成物は省略。",
+      "level": "基本",
+      "mode": "総括",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R23",
+      "source": "benzoic",
+      "target": "benzoate",
+      "reaction": "中和",
+      "operation": "NaHCO3水溶液",
+      "equation": "C6H5COOH + NaHCO3 → C6H5COONa + CO2 + H2O",
+      "source_ids": [
+        "EXTRACT",
+        "UMKC"
+      ],
+      "source_location": "第一抽出／B",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R24",
+      "source": "benzoic",
+      "target": "benzoate",
+      "reaction": "中和",
+      "operation": "NaOH水溶液",
+      "equation": "C6H5COOH + NaOH → C6H5COONa + H2O",
+      "source_ids": [
+        "UMKC"
+      ],
+      "source_location": "B",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R25",
+      "source": "benzoate",
+      "target": "benzoic",
+      "reaction": "弱酸の遊離",
+      "operation": "塩酸",
+      "equation": "C6H5COONa + HCl → C6H5COOH + NaCl",
+      "source_ids": [
+        "EXTRACT",
+        "UMKC"
+      ],
+      "source_location": "第一抽出／B",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R26",
+      "source": "phenoxide",
+      "target": "salicylate",
+      "reaction": "カルボキシ化（コルベ・シュミット反応）",
+      "operation": "無水の塩をCO2と高温高圧で反応",
+      "equation": "C6H5ONa + CO2 → o-HOC6H4COONa",
+      "source_ids": [
+        "JCE11"
+      ],
+      "source_location": "抄録",
+      "note": "無水塩への状態調整を含む。オルト生成物を代表とする。",
+      "level": "基本",
+      "mode": "総括",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R27",
+      "source": "salicylate",
+      "target": "salicylic",
+      "reaction": "弱酸の遊離",
+      "operation": "硫酸で酸性化",
+      "equation": "2 o-HOC6H4COONa + H2SO4 → 2 o-HOC6H4COOH + Na2SO4",
+      "source_ids": [
+        "JCE11"
+      ],
+      "source_location": "抄録",
+      "note": "",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R28",
+      "source": "salicylic",
+      "target": "salicylate",
+      "reaction": "中和",
+      "operation": "NaHCO3水溶液",
+      "equation": "o-HOC6H4COOH + NaHCO3 → o-HOC6H4COONa + CO2 + H2O",
+      "source_ids": [
+        "GIFU",
+        "UMKC"
+      ],
+      "source_location": "[3]／B",
+      "note": "カルボキシ基のみ中和。フェノール性OHは残す。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "原理照合",
+      "enabled": false,
+      "game_rule": "出典を追加確認後に解禁"
+    },
+    {
+      "id": "R29",
+      "source": "salicylic",
+      "target": "methylsal",
+      "reaction": "エステル化",
+      "operation": "メタノール・濃硫酸・加熱",
+      "equation": "o-HOC6H4COOH + CH3OH ⇄ o-HOC6H4COOCH3 + H2O",
+      "source_ids": [
+        "JCE20"
+      ],
+      "source_location": "3.6",
+      "note": "平衡反応。カルボキシ基をエステル化。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R30",
+      "source": "salicylic",
+      "target": "aspirin",
+      "reaction": "O-アセチル化（エステル形成）",
+      "operation": "無水酢酸・酸触媒",
+      "equation": "o-HOC6H4COOH + (CH3CO)2O → o-CH3COOC6H4COOH + CH3COOH",
+      "source_ids": [
+        "JCE20",
+        "JCE11"
+      ],
+      "source_location": "3.7／抄録",
+      "note": "フェノール性OHをアセチル化。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R31",
+      "source": "aspirin",
+      "target": "salicylic",
+      "reaction": "エステルの加水分解",
+      "operation": "NaOH水溶液で加水分解後、酸性化",
+      "equation": "o-CH3COOC6H4COOH + H2O → o-HOC6H4COOH + CH3COOH",
+      "source_ids": [
+        "KEIRIN",
+        "ESTER"
+      ],
+      "source_location": "授業実践／21.6",
+      "note": "総括式。塩基性段階では塩となる。酸性化までを一手とする。",
+      "level": "基本",
+      "mode": "総括",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R32",
+      "source": "methylsal",
+      "target": "salicylic",
+      "reaction": "エステルの加水分解",
+      "operation": "酸性水溶液・加熱",
+      "equation": "o-HOC6H4COOCH3 + H2O ⇄ o-HOC6H4COOH + CH3OH",
+      "source_ids": [
+        "ESTER",
+        "JCE20"
+      ],
+      "source_location": "21.6／3.6",
+      "note": "平衡。加水分解を促す水過剰の条件を想定。",
+      "level": "応用",
+      "mode": "単一",
+      "evidence": "原理照合",
+      "enabled": false,
+      "game_rule": "出典を追加確認後に解禁"
+    },
+    {
+      "id": "R33",
+      "source": "phenol",
+      "target": "phenylacetate",
+      "reaction": "O-アセチル化（エステル形成）",
+      "operation": "無水酢酸・酢酸Na触媒・加熱",
+      "equation": "C6H5OH + (CH3CO)2O → C6H5OCOCH3 + CH3COOH",
+      "source_ids": [
+        "PHEAC",
+        "PHEN"
+      ],
+      "source_location": "Ch.III Exp.1／フェノールの性質",
+      "note": "酢酸を混ぜるだけとは区別。",
+      "level": "応用",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R34",
+      "source": "phenylacetate",
+      "target": "phenol",
+      "reaction": "エステルの加水分解",
+      "operation": "酸性水溶液・加熱",
+      "equation": "C6H5OCOCH3 + H2O ⇄ C6H5OH + CH3COOH",
+      "source_ids": [
+        "ESTER"
+      ],
+      "source_location": "21.6",
+      "note": "平衡。加水分解を促す水過剰の条件を想定。",
+      "level": "応用",
+      "mode": "単一",
+      "evidence": "原理照合",
+      "enabled": false,
+      "game_rule": "出典を追加確認後に解禁"
+    },
+    {
+      "id": "R35",
+      "source": "phenol",
+      "target": "tribromophenol",
+      "reaction": "臭素化",
+      "operation": "過剰の臭素水",
+      "equation": "C6H5OH + 3Br2 → C6H2Br3OH + 3HBr",
+      "source_ids": [
+        "PHEN",
+        "PAST"
+      ],
+      "source_location": "フェノールの性質／問題15③",
+      "note": "白色沈殿。代表生成物。",
+      "level": "基本",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    },
+    {
+      "id": "R36",
+      "source": "diazo",
+      "target": "azo",
+      "reaction": "アゾカップリング",
+      "operation": "フェノールを溶かしたNaOH水溶液（適切なpH）",
+      "equation": "C6H5N2Cl + C6H5ONa → p-HOC6H4N=NC6H5 + NaCl",
+      "source_ids": [
+        "JCE20",
+        "GIFU"
+      ],
+      "source_location": "3.11②／[2]",
+      "note": "フェノキシドを別途用意する。生成物は単離後の中性形。主生成物はパラ体。",
+      "level": "基本",
+      "mode": "別途芳香族原料",
+      "evidence": "直接照合",
+      "enabled": false,
+      "game_rule": "芳香族の相手も別途供給する拡張モード限定"
+    },
+    {
+      "id": "R37",
+      "source": "benzene",
+      "target": "cyclohexane",
+      "reaction": "水素付加",
+      "operation": "H2・金属触媒",
+      "equation": "C6H6 + 3H2 → C6H12",
+      "source_ids": [
+        "OS16"
+      ],
+      "source_location": "Catalytic hydrogenation",
+      "note": "芳香族性を失う。今回の迷路では出口として扱う。",
+      "level": "応用",
+      "mode": "単一",
+      "evidence": "直接照合",
+      "enabled": true,
+      "game_rule": "通常選択可"
+    }
+  ],
+  "sources": {
+    "JCE20": {
+      "title": "日本化学会「高校化学における芳香族化合物の合成実験」化学と教育 68(6), 258–261 (2020)",
+      "url": "https://www.jstage.jst.go.jp/article/kakyoshi/68/6/68_258/_pdf"
+    },
+    "GIFU": {
+      "title": "岐阜第一高等学校 化学課題解答 pp.6–8",
+      "url": "https://www.gifu-daiichi.ed.jp/blog/file/a4b9038eee0d82062c0eff2e2a765d36cd1e5726.pdf"
+    },
+    "BEN": {
+      "title": "ベネッセ 高校化学 フェノールの製法",
+      "url": "https://benesse.jp/kyouiku/teikitest/kou/science/chemistry/k00608.html"
+    },
+    "JCE11": {
+      "title": "日本化学会「サリチル酸とサリチル酸誘導体の合成と性質」化学と教育 59(8), 418–421 (2011) 抄録",
+      "url": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201102277471816215"
+    },
+    "PSJ": {
+      "title": "日本薬学会 薬学用語解説 アセトアニリド",
+      "url": "https://www.pharm.or.jp/words/word00419.html"
+    },
+    "AMIDE": {
+      "title": "OpenStax Organic Chemistry 21.7 Chemistry of Amides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-7-chemistry-of-amides"
+    },
+    "EJU": {
+      "title": "日本学生支援機構 2010年第1回 日本留学試験 理科 化学問19",
+      "url": "https://www.jasso.go.jp/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/02/16/eju_2010_01question_science_ja.pdf#page=36"
+    },
+    "OS16": {
+      "title": "OpenStax Organic Chemistry Ch.16 Summary of Reactions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/16-summary-of-reactions"
+    },
+    "OX": {
+      "title": "OpenStax Organic Chemistry 16.8 Oxidation of Aromatic Compounds",
+      "url": "https://openstax.org/books/organic-chemistry/pages/16-8-oxidation-of-aromatic-compounds"
+    },
+    "EXTRACT": {
+      "title": "University of Massachusetts Amherst, Organic Chemistry Extraction handout p.3",
+      "url": "https://people.chem.umass.edu/samal/267/owl/owlextract.pdf#page=3"
+    },
+    "UMKC": {
+      "title": "University of Missouri–Kansas City, Extraction handout p.4",
+      "url": "https://d.web.umkc.edu/drewa/Chem321L/Handouts/Lab3Extraction1FS2010.pdf#page=4"
+    },
+    "ESTER": {
+      "title": "OpenStax Organic Chemistry 21.6 Chemistry of Esters",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters"
+    },
+    "KEIRIN": {
+      "title": "啓林館 化学授業実践記録 アセチルサリチル酸からサリチル酸へ",
+      "url": "https://www.shinko-keirin.co.jp/keirinkan/kori/science/kagaku/24.html"
+    },
+    "PHEN": {
+      "title": "高校化学ラボ フェノール類",
+      "url": "https://kagakulab.com/phenol/"
+    },
+    "PHEAC": {
+      "title": "Sant Gadge Baba Amravati University, experimental thesis, Ch. III, experiment 1",
+      "url": "https://www.sgbaukrc.ac.in/all-theses/science/chemistry/S%20K%20Doifode%20-%20PDF/09_chapter3.pdf#page=1"
+    },
+    "CHEM": {
+      "title": "ChemStudy 有機反応経路早覚え表②",
+      "url": "https://chemstudy.jp/materials/quick_organic_reaction_pathway_page2"
+    },
+    "PAST": {
+      "title": "高校化学 BASIC 芳香族・高分子化合物 p.3（2017センター化学の問題を収録）",
+      "url": "https://leading-up-system.online/hs/lus/lecture_text/chemistryBasic_8.pdf#page=3"
+    }
+  }
+}</script>
+<script>
+"use strict";
+const DB=JSON.parse(document.getElementById("ledger").textContent);
+const $=id=>document.getElementById(id);
+const C=Object.fromEntries(DB.compounds.map(c=>[c.id,c]));
+const R=DB.reactions.filter(r=>r.enabled===true);
+const byId=Object.fromEntries(R.map(r=>[r.id,r]));
+const out=id=>R.filter(r=>r.source===id);
+const activeIds=[...new Set(R.flatMap(r=>[r.source,r.target]))];
+const esc=x=>String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const sub=s=>String(s).replace(/\d/g,d=>"₀₁₂₃₄₅₆₇₈₉"[Number(d)]).replaceAll("+","⁺").replaceAll("−","⁻");
+const groupLabel=s=>sub(({NHCOCH3:'NH–C(=O)–CH3',OCOCH3:'O–C(=O)–CH3',COOCH3:'COOCH3'})[s]||s);
+const equationText=s=>String(s).replace(/([A-Za-z)])(\d+)/g,(_,a,b)=>a+sub(b)).replace(/H\+/g,'H⁺').replace(/e−/g,'e⁻');
+function molecule(id,large=false){
+  const c=C[id], cx=160,cy=96,r=38;
+  const pt=(i,rad=r)=>[cx+Math.sin(i*Math.PI/3)*rad,cy-Math.cos(i*Math.PI/3)*rad];
+  const points=Array.from({length:6},(_,i)=>pt(i));
+  let g='<polygon points="'+points.map(p=>p.join(",")).join(" ")+'" />';
+  if(id!=="cyclohexane") for(let i=0;i<6;i+=2){
+    const p=points[i],q=points[(i+1)%6],a=[p[0]*.79+cx*.21,p[1]*.79+cy*.21],b=[q[0]*.79+cx*.21,q[1]*.79+cy*.21];
+    g+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>';
+  }
+  let labels="";
+  for(const [pos,val] of Object.entries(c.substituents)){
+    const i=Number(pos)-1,p=pt(i),q=pt(i,r+19),dx=q[0]-p[0],dy=q[1]-p[1];
+    g+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'"/>';
+    const anchor=dx>3?'start':dx< -3?'end':'middle';
+    const x=q[0]+(dx>3?4:dx< -3?-4:0),y=q[1]+(dy< -12?-5:dy>12?16:5);
+    labels+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+esc(groupLabel(val))+'</text>';
+  }
+  const ion=['phenoxide','sulfonate','benzoate','salicylate'].includes(id)?'Na⁺':(['anilinium','diazo'].includes(id)?'Cl⁻':'');
+  if(ion)labels+='<text x="255" y="150" text-anchor="middle" font-size="17">'+ion+'</text>';
+  return '<svg class="molecule'+(large?' large':'')+'" viewBox="0 0 320 190" role="img" aria-label="'+esc(c.name)+'の構造式"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">'+g+'</g><g font-size="18" font-family="Arial,sans-serif" fill="currentColor">'+labels+'</g></svg>';
+}
+function card(id,large=false){const c=C[id];return molecule(id,large)+'<div class="mol-formula">'+esc(sub(c.formula))+'</div><div class="mol-name">'+esc(c.name)+'</div>'}
+function shortest(a,b){const q=[[a,[]]],seen=new Set([a]);for(let i=0;i<q.length;i++){const [id,p]=q[i];if(id===b)return p;for(const e of out(id))if(!seen.has(e.target)){seen.add(e.target);q.push([e.target,[...p,e]])}}return null}
+function reachable(a){return activeIds.filter(b=>b!==a&&shortest(a,b)!==null)}
+const startOptions=activeIds.filter(id=>reachable(id).length>0);
+const storageKey="chemical-maze-aromatic-v1";
+let discovered=new Set(),seenEdges=new Set();
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");discovered=new Set((saved.nodes||[]).filter(id=>activeIds.includes(id)));seenEdges=new Set((saved.edges||[]).filter(id=>byId[id]));for(const id of seenEdges){discovered.add(byId[id].source);discovered.add(byId[id].target)}}catch{}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify({nodes:[...discovered],edges:[...seenEdges]}))}catch{}}
+let start="benzene",goal="phenoxide",path=[],current=start,exploring=false,fullMap=false,hintOn=false;
+const opt=id=>'<option value="'+esc(id)+'">'+esc(C[id].name)+'</option>';
+$("start").innerHTML=startOptions.map(opt).join("");$("start").value=start;
+function updateGoals(prefer){const a=$("start").value,valid=reachable(a);$("goal").innerHTML=valid.map(opt).join("");if(valid.includes(prefer))$("goal").value=prefer}
+updateGoals(goal);
+function begin(a,b){if(a===b||shortest(a,b)===null)return;start=a;goal=b;path=[];current=start;exploring=false;fullMap=false;hintOn=false;discovered.add(start);persist();$("start").value=start;updateGoals(goal);render()}
+function advance(id){const e=byId[id];if(!e||e.source!==current||current===goal&&!exploring)return;path.push(e);current=e.target;discovered.add(current);seenEdges.add(id);hintOn=false;persist();render()}
+function backTo(n){if(n<0||n>path.length)return;path=path.slice(0,n);current=path.length?path.at(-1).target:start;exploring=false;hintOn=false;render()}
+function reactionDetails(e){if(!e)return '<p class="muted">反応を選ぶとここに反応式と出典が表示されます。</p>';
+  return '<div class="eyebrow">直前の反応 '+esc(e.id)+'</div><strong>'+esc(e.reaction)+'</strong> <span class="tag">'+esc(e.mode)+'</span><div class="eq">'+esc(equationText(e.equation))+'</div><p>'+esc(e.note||"登録された代表的な反応です。")+'</p><div class="link-row">'+e.source_ids.map(id=>'<a href="'+esc(DB.sources[id].url)+'" target="_blank" rel="noopener noreferrer">'+esc(id)+'</a>').join("")+'</div><div class="muted">出典箇所：'+esc(e.source_location)+'</div>'}
+const layout={benzene:[3,0],nitro:[0,1],anilinium:[0,2],aniline:[0,3],acetanilide:[0,4],diazo:[1,4],sulfonic:[2,1],sulfonate:[2,2],chlorobenzene:[3,1],phenoxide:[3,3],phenol:[3,4],cumene:[4,1],toluene:[6,1],benzoic:[6,2],benzoate:[6,3],bromobenzene:[5,0],cyclohexane:[1,0],salicylate:[4,3],salicylic:[5,4],aspirin:[5,5],methylsal:[6,5],tribromophenol:[2,5],phenylacetate:[3,5]};
+function mapRender(){
+  const coords={},w=146,h=53,sx=171,sy=90;
+  const visual=new Set(fullMap?activeIds:[...discovered,goal,start,current]); 
+  let extra=0;for(const id of activeIds){let p=layout[id];if(!p)p=[extra++%7,6+Math.floor((extra-1)/7)];coords[id]=[85+p[0]*sx,36+p[1]*sy]}
+  const W=7*sx,H=Math.max(6,...Object.values(coords).map(x=>Math.ceil(x[1]/sy)))*sy+10;
+  const used=new Set(path.map(x=>x.id)),edges=fullMap?R:R.filter(e=>seenEdges.has(e.id));
+  let content='<defs><marker id="arrow" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#6d8b76"/></marker><marker id="ar-active" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#216b53"/></marker></defs>';
+  const grouped={};for(const e of edges){const k=e.source+"|"+e.target;(grouped[k]??=[]).push(e)}
+  for(const es of Object.values(grouped)){
+    const e=es[0];if(!visual.has(e.source)||!visual.has(e.target))continue;
+    const a=coords[e.source],b=coords[e.target],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+    // Clip to rectangular card boundaries; offset reciprocal edges to keep direction legible.
+    const u=[dx/len,dy/len],rev=grouped[e.target+"|"+e.source],shift=rev?6:0;
+    const ta=Math.min((w/2+1)/Math.max(Math.abs(u[0]),.001),(h/2+1)/Math.max(Math.abs(u[1]),.001));
+    const tb=ta+3;const p=[a[0]+u[0]*ta-u[1]*shift,a[1]+u[1]*ta+u[0]*shift],q=[b[0]-u[0]*tb-u[1]*shift,b[1]-u[1]*tb+u[0]*shift];
+    const on=es.some(x=>used.has(x.id));content+='<path d="M'+p.join(" ")+' L'+q.join(" ")+'" stroke="'+(on?'#216b53':'#9cb0a0')+'" stroke-width="'+(on?3:1.5)+'" fill="none" marker-end="url(#'+(on?'ar-active':'arrow')+')"><title>'+esc(es.map(x=>x.operation).join(" / "))+'</title></path>';
+  }
+  for(const id of activeIds){if(!visual.has(id))continue;const [x,y]=coords[id],c=C[id],isCurrent=id===current,isGoal=id===goal,known=discovered.has(id);
+    const bg=isCurrent?'#d3e8d2':isGoal?'#fff0d3':known?'#fffef9':'#f0f2ee',stroke=isCurrent?'#216b53':isGoal?'#ba8b3f':'#bacdbb';
+    const nm=c.name.length>13?c.name.slice(0,12)+"…":c.name;
+    content+='<g><title>'+esc(c.name)+' / '+esc(sub(c.formula))+'</title><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="7" fill="'+bg+'" stroke="'+stroke+'" stroke-width="'+(isCurrent?2.8:1.2)+'"/><text x="'+x+'" y="'+(y-4)+'" font-size="12" font-weight="'+(isCurrent?'bold':'normal')+'" fill="#203731" text-anchor="middle">'+esc(nm)+'</text><text x="'+x+'" y="'+(y+14)+'" font-family="Arial" font-size="11" fill="#47675a" text-anchor="middle">'+esc(sub(c.formula))+'</text></g>';
+  }
+  $("map").innerHTML='<svg class="map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="発見した化合物の反応経路図">'+content+'</svg>';
+  $("stats").textContent="発見 "+discovered.size+" / "+activeIds.length+" 物質　・　"+seenEdges.size+" / "+R.length+" 反応";
+  $("allMap").textContent=fullMap?"発見地図に戻す":"全体図を見る";
+}
+function render(){
+ $("startCard").innerHTML=card(start);$("goalCard").innerHTML=card(goal);$("now").innerHTML=card(current,true)+(C[current].state_note!=="通常"?'<div class="muted">'+esc(C[current].state_note)+'</div>':"");
+ $("moves").textContent=path.length+" 手"; const stop=current===goal&&!exploring, choices=out(current),can=shortest(current,goal)!==null;
+ $("status").className="notice";
+ if(stop)$("status").innerHTML='<strong>合成成功！</strong> '+path.length+'手で目的物質に到達しました。ほかの道も探してみましょう。';
+ else if(!choices.length){$("status").className="notice warn";$("status").textContent="行き止まり：この教材には、ここから先の反応が収録されていません。一手戻って別の道を探しましょう。"}
+ else if(!can){$("status").className="notice warn";$("status").textContent="この地点からゴールに向かう道は、現在の収録範囲にはありません。寄り道の探索は続けられます。"}
+ else $("status").textContent="";
+ $("choices").innerHTML=stop?'<p class="muted">合成できました。さらに探索するか別のミッションへ。</p>':choices.length?choices.map((e,i)=>'<button class="choice" data-reaction="'+esc(e.id)+'">'+esc(sub(e.operation))+'<span>'+ (e.mode==="総括"?'複数操作（総括）':'操作') +'　<small class="kbd">'+(i+1)+'</small></span></button>').join(""):'<p class="muted">選択可能な操作はありません。</p>';
+ $("undo").disabled=path.length===0;$("retry").disabled=path.length===0;$("continue").hidden=!stop;$("hint").disabled=stop;
+ const steps=[{target:start},...path];$("history").innerHTML=steps.map((e,i)=>(i?'<div class="op">'+esc(sub(e.operation))+' <span class="muted">／ '+esc(e.reaction)+'</span></div>':"")+'<button class="step'+(i===path.length?' active':'')+'" data-step="'+i+'" '+(i===path.length?'aria-current="step"':'')+'>'+molecule(e.target)+'<span><span class="eyebrow">'+(i===0?'START':'STEP '+i)+'</span><br><strong>'+esc(C[e.target].name)+'</strong><br><span class="muted">'+esc(sub(C[e.target].formula))+'</span></span></button>').join("");
+ $("history").scrollTop=$("history").scrollHeight;$("reactionDetails").innerHTML=reactionDetails(path.at(-1));
+ $("hintBox").hidden=!hintOn;if(hintOn){const p=shortest(current,goal);$("hintBox").textContent=p&&p.length?"最短であと "+p.length+" 手。次の操作の候補： "+p[0].operation:p?"すでに目的物質です。":"登録された反応ではここから到達できません。履歴から戻りましょう。"}
+ mapRender();$("catalog").innerHTML=activeIds.filter(id=>discovered.has(id)).map(id=>"<div>"+card(id)+"</div>").join("");
+}
+$("start").onchange=()=>updateGoals($("goal").value);
+$("begin").onclick=()=>begin($("start").value,$("goal").value);
+$("random").onclick=()=>{const pairs=startOptions.flatMap(a=>reachable(a).filter(b=>shortest(a,b).length>=2).map(b=>[a,b]));const [a,b]=pairs[Math.floor(Math.random()*pairs.length)];begin(a,b)};
+$("choices").onclick=e=>{const b=e.target.closest("[data-reaction]");if(b)advance(b.dataset.reaction)};
+$("history").onclick=e=>{const b=e.target.closest("[data-step]");if(b)backTo(Number(b.dataset.step))};
+$("undo").onclick=()=>backTo(path.length-1);$("retry").onclick=()=>backTo(0);
+$("hint").onclick=()=>{hintOn=!hintOn;render()};$("continue").onclick=()=>{exploring=true;render()};
+$("allMap").onclick=()=>{fullMap=!fullMap;mapRender()};
+$("resetHistory").onclick=()=>{
+  if(!window.confirm("これまでの発見履歴（探索地図・化合物図鑑）をすべて消去し、現在のミッションを最初からやり直しますか？"))return;
+  discovered.clear();seenEdges.clear();
+  begin(start,goal);
+  $("copyMsg").textContent="探索履歴をリセットしました。";
+};
+$("copyRoute").onclick=async()=>{const t=C[start].name+path.map(e=>"\n  ↓ "+e.operation+"\n"+C[e.target].name).join("");try{await navigator.clipboard.writeText(t);$("copyMsg").textContent="コピーしました"}catch{$("copyMsg").textContent=t}};
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest("select,input,textarea,button"))return;if(/^[1-9]$/.test(e.key)&&!(current===goal&&!exploring)){const r=out(current)[Number(e.key)-1];if(r)advance(r.id)}});
+$("rules").innerHTML='<ul>'+DB.rules.map(t=>"<li>"+esc(t)+"</li>").join("")+'</ul><p>採用：'+R.length+'経路、保留：'+(DB.reactions.length-R.length)+'経路（アゾカップリングを含む）。<br>出典は各反応を選んだ後に確認できます。</p><ul>'+Object.entries(DB.sources).map(([k,v])=>'<li><a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">'+esc(k+'：'+v.title)+'</a></li>').join("")+'</ul>';
+$("dbCount").textContent=activeIds.length+"物質・"+R.length+"経路";
+begin(start,goal);
+</script></body></html>
